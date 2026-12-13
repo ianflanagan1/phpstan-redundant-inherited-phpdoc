@@ -1,0 +1,20 @@
+# The agent worktree pool's settings for this repository:
+# see ~/projects/agent-worktrees/README.md.
+
+# The task that must pass before task agent:land fast-forwards main: the
+# same one the pre-commit hook runs, here on the rebased tree.
+land_verify = "pre-commit"
+
+# composer.lock is gitignored, since this is a library, so a slot gets the
+# main checkout's copy, beside the vendor/ the pool clones on a new slot.
+copy = ["composer.lock"]
+
+# Each watched lockfile's setup command, run in a slot when the lockfile
+# differs from the one the slot last ran it for.
+[[lockfiles]]
+path = "devbox.lock"
+run = "devbox install"
+
+[[lockfiles]]
+path = "composer.lock"
+run = "devbox run -- composer install --no-interaction --no-progress"

@@ -6,3 +6,11 @@
 /phpstan.neon export-ignore
 /phpunit.xml export-ignore
 /pint.json export-ignore
+/.githooks export-ignore
+/.agent-worktrees.toml export-ignore
+/.envrc export-ignore
+/CLAUDE.md export-ignore
+/devbox.d export-ignore
+/devbox.json export-ignore
+/devbox.lock export-ignore
+/Taskfile.yml export-ignore

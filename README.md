@@ -74,12 +74,16 @@ To ignore one occurrence, add `// @phpstan-ignore phpDoc.overrideDescription` (o
 
 ## Development
 
+The tools come from [devbox](https://www.jetify.com/devbox) and the tasks from [Task](https://taskfile.dev):
+
 ```sh
-composer install
-vendor/bin/phpunit
-vendor/bin/phpstan analyse
-vendor/bin/pint --test
+devbox run -- task setup   # once after cloning: install the Composer dependencies and turn on the git pre-commit hook
+devbox run -- task check   # Pint, PHPStan and PHPUnit, failing on any problem
 ```
+
+Before each commit the hook runs `task pre-commit`, which formats with Pint, then runs PHPStan and PHPUnit. Stage everything first (`git add -A`): the hook refuses a commit that leaves changes unstaged or files untracked.
+
+To run parallel Claude Code sessions, each in its own worktree, start each with `task agent:start` from the repository root. That needs the agent-worktrees repository checked out at `~/projects/agent-worktrees`; the other tasks work without it.
 
 The test in `tests/` is built on PHPStan's `RuleTestCase`, with fixture files in `tests/data/`. The fixtures break the rule on purpose, so PHPStan and Pint skip them.
 
